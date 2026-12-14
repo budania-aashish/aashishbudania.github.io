@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aashish Budania — Senior Backend Engineer</title>
+<meta name="description" content="Aashish Budania — Senior Software Engineer with 7 years of experience building backend systems, APIs and cloud infrastructure across security, health-care, automotive and fin-tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #12151a;
+    --line: #1f242c;
+    --text: #e6e8eb;
+    --muted: #8b93a1;
+    --accent: #5eead4;
+    --accent-2: #a78bfa;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at top, #000 10%, transparent 70%);
+    opacity: .5;
+    pointer-events: none;
+    z-index: -1;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(12px);
+    background: rgba(11,13,16,.75);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .logo { font-family: var(--mono); font-weight: 500; color: var(--accent); }
+  .logo span { color: var(--muted); }
+  nav ul { list-style: none; display: flex; gap: 28px; font-size: 14px; }
+  nav ul a { color: var(--muted); transition: color .2s; }
+  nav ul a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 120px 0 100px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    border: 1px solid rgba(94,234,212,.3); border-radius: 999px;
+    padding: 6px 14px; margin-bottom: 28px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity: .4; } }
+  h1 { font-size: clamp(44px, 8vw, 84px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { margin-top: 24px; max-width: 620px; font-size: 19px; color: var(--muted); }
+  .cta { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono); font-size: 14px;
+    padding: 12px 22px; border-radius: 8px;
+    border: 1px solid var(--line); transition: all .2s;
+  }
+  .btn.primary { background: var(--accent); color: #04211d; border-color: var(--accent); font-weight: 500; }
+  .btn.primary:hover { box-shadow: 0 0 24px rgba(94,234,212,.4); }
+  .btn:not(.primary):hover { border-color: var(--muted); }
+
+  .stats {
+    margin-top: 80px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: var(--panel);
+  }
+  .stat { padding: 24px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat b { display: block; font-size: 32px; letter-spacing: -0.02em; }
+  .stat small { color: var(--muted); font-size: 13px; }
+
+  /* Sections */
+  section { padding: 90px 0; border-top: 1px solid var(--line); }
+  .label { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 12px; }
+  h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.02em; margin-bottom: 48px; }
+
+  /* Experience timeline */
+  .job {
+    display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+    padding: 32px 0; border-bottom: 1px dashed var(--line);
+  }
+  .job:last-child { border-bottom: none; }
+  .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .when .loc { display: block; margin-top: 6px; }
+  .job h3 { font-size: 22px; }
+  .job h3 .co { color: var(--accent); }
+  .role { color: var(--muted); margin-bottom: 16px; }
+  .proj { margin-top: 18px; }
+  .proj h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .job ul { list-style: none; }
+  .job li { position: relative; padding-left: 20px; color: #c5cad3; margin-bottom: 6px; }
+  .job li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    font-family: var(--mono); font-size: 12px;
+    padding: 4px 10px; border-radius: 6px;
+    background: rgba(167,139,250,.08); color: #c4b5fd;
+    border: 1px solid rgba(167,139,250,.2);
+  }
+
+  /* Highlights */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 28px; transition: transform .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(94,234,212,.4); }
+  .card .num { font-size: 40px; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+  .card h4 { margin: 8px 0; font-size: 17px; }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* Skills */
+  .skillgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .skillbox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .skillbox h4 { font-family: var(--mono); font-size: 13px; color: var(--muted); font-weight: 400; margin-bottom: 14px; }
+  .skillbox .chip { background: rgba(94,234,212,.06); color: var(--text); border-color: var(--line); font-size: 13px; padding: 6px 12px; }
+
+  /* Education */
+  .edu { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+  .edu h3 { font-size: 20px; }
+  .edu p { color: var(--muted); }
+
+  /* Contact */
+  .contact { text-align: center; padding: 120px 0; }
+  .contact h2 { margin-bottom: 16px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 36px; }
+  .contact .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .hero { padding: 80px 0 60px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .job { grid-template-columns: 1fr; gap: 8px; }
+    .cards, .skillgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">aashish<span>.dev</span></a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="tag"><span class="dot"></span> Senior Engineer · Abu Dhabi, UAE</div>
+  <h1>Aashish Budania<br><span class="grad">Backend &amp; Cloud Engineer.</span></h1>
+  <p class="lead">I design backend systems, APIs and cloud infrastructure that scale. 7 years across security, health-care, automotive and fin-tech at companies like Salesforce and Oracle Health.</p>
+  <div class="cta">
+    <a href="#contact" class="btn primary">Get in touch →</a>
+    <a href="https://linkedin.com/in/budania-aashish" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+    <a href="https://github.com/Aashish-budania" target="_blank" rel="noopener" class="btn">GitHub</a>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b>7+</b><small>Years experience</small></div>
+    <div class="stat"><b>$1.5M</b><small>Yearly AWS savings</small></div>
+    <div class="stat"><b>2M+</b><small>Daily requests served</small></div>
+    <div class="stat"><b>4–10×</b><small>Faster API responses</small></div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="label">// 01 — experience</div>
+    <h2>Where I've worked</h2>
+
+    <div class="job reveal">
+      <div class="when">Jul 2025 — Present<span class="loc">Abu Dhabi</span></div>
+      <div>
+        <h3><span class="co">AI71</span></h3>
+        <div class="role">Senior Engineer</div>
+        <ul>
+          <li>Senior backend engineer designing and building systems for the Ministry of Defence in a fast-paced environment.</li>
+          <li>Designed and implemented an event-driven system using FastAPI, Redis, NATS, Postgres, AWS and Kubernetes.</li>
+        </ul>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip">NATS</span><span class="chip">Postgres</span><span class="chip">AWS</span><span class="chip">Kubernetes</span></div>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div class="when">Jul 2025 — Mar 2026<span class="loc">Remote / Bangalore</span></div>
+      <div>
+        <h3><span class="co">Oracle Health</span> — OHAI</h3>
+        <div class="role">Senior Member of Technical Staff (SMTS)</div>
+        <ul>
+          <li>Senior engineer on the Oracle Health Order Management team.</li>
+          <li>Designed and implemented a backend API testing framework with automated E2E and MAT tests.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div class="when">Dec 2022 — Jul 2025<span class="loc">Remote / Bangalore</span></div>
+      <div>
+        <h3><span class="co">Salesforce</span></h3>
+        <div class="role">Member of Technical Staff</div>
+        <div class="proj">
+          <h4>Cipher Scan Migration</h4>
+          <ul><li>Designed and implemented Cipher Scanning as a perimeter security control, strengthening Salesforce security.</li></ul>
+        </div>
+        <div class="proj">
+          <h4>Decommissioning of DCS</h4>
+          <ul>
+            <li>Led the decommissioning of distributed cloud infrastructure, saving $1.5M per year in AWS costs.</li>
+            <li>Built infrastructure tear-down automation with Spinnaker and Terraform pipelines, plus automated validations.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h4>Dynamic Container Scanning</h4>
+          <ul>
+            <li>Led the FKP migration for Dynamic Container Scanning services.</li>
+            <li>Handled security patching, 3PP patching, dependency updates and bug fixes.</li>
+          </ul>
+        </div>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">Spring Boot</span><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">Helm</span><span class="chip">Spinnaker</span></div>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div class="when">Oct 2020 — Nov 2022<span class="loc">Gurgaon</span></div>
+      <div>
+        <h3><span class="co">Spinny</span></h3>
+        <div class="role">Senior Software Engineer</div>
+        <div class="proj">
+          <h4>Truebil White-labeling</h4>
+          <ul>
+            <li>Led backend development for the Truebil–Spinny integration, consolidating infrastructure.</li>
+            <li>Automated car-inspection sync and lead-management workflows.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h4>Consumer Website</h4>
+          <ul>
+            <li>Built optimized features for a high-traffic consumer site handling 2M+ daily requests.</li>
+            <li>Cut API response times 4–10× with a SQL BinLog service for cache invalidation.</li>
+          </ul>
+        </div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">Celery</span><span class="chip">Jenkins</span></div>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div class="when">Nov 2019 — Oct 2020<span class="loc">Mumbai</span></div>
+      <div>
+        <h3><span class="co">Karza Technologies</span></h3>
+        <div class="role">Backend Engineer</div>
+        <ul>
+          <li>Migrated financial applications to Axis Bank's managed infrastructure.</li>
+          <li>Built a secure user and client management system.</li>
+          <li>Designed an authorization middleware (Auth Interceptor) to protect sensitive network keys for Karza UI.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">MongoDB</span><span class="chip">AWS</span><span class="chip">Nginx</span><span class="chip">Serverless</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="highlights">
+  <div class="wrap">
+    <div class="label">// 02 — impact</div>
+    <h2>Selected highlights</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="num">$1.5M</div>
+        <h4>Cloud cost savings</h4>
+        <p>Led the decommissioning of distributed cloud infrastructure at Salesforce with automated Terraform + Spinnaker tear-downs.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">10×</div>
+        <h4>Faster APIs</h4>
+        <p>Built a MySQL BinLog-driven cache-invalidation service for a consumer site serving 2M+ requests a day.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">0→1</div>
+        <h4>Event-driven platform</h4>
+        <p>Designed a defence-grade event-driven system on FastAPI, NATS, Redis and Postgres, deployed on Kubernetes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="label">// 03 — toolkit</div>
+    <h2>Skills</h2>
+    <div class="skillgrid">
+      <div class="skillbox reveal">
+        <h4>languages &amp; frameworks</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Flask</span><span class="chip">Spring Boot</span></div>
+      </div>
+      <div class="skillbox reveal">
+        <h4>data &amp; messaging</h4>
+        <div class="chips"><span class="chip">Postgres</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">NATS</span><span class="chip">Celery</span></div>
+      </div>
+      <div class="skillbox reveal">
+        <h4>cloud &amp; infrastructure</h4>
+        <div class="chips"><span class="chip">AWS</span><span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">Helm</span><span class="chip">Serverless</span></div>
+      </div>
+      <div class="skillbox reveal">
+        <h4>ci/cd &amp; observability</h4>
+        <div class="chips"><span class="chip">Jenkins</span><span class="chip">Spinnaker</span><span class="chip">Grafana</span><span class="chip">JUnit</span><span class="chip">E2E Testing</span></div>
+      </div>
+    </div>
+
+    <div class="label" style="margin-top:72px">// 04 — education</div>
+    <div class="edu reveal">
+      <div>
+        <h3>National Institute of Technology Karnataka (NITK), Surathkal</h3>
+        <p>B.Tech in Information Technology</p>
+      </div>
+      <div class="when">2015 — 2019</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label">// 05 — contact</div>
+    <h2>Let's build something.</h2>
+    <p>Open to senior backend, platform and freelance work. The fastest way to reach me is email.</p>
+    <div class="cta">
+      <a href="mailto:ashishbudania98@gmail.com" class="btn primary">ashishbudania98@gmail.com</a>
+      <a href="https://linkedin.com/in/budania-aashish" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Aashish Budania · Built with plain HTML &amp; CSS, hosted on GitHub Pages</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
