@@ -157,10 +157,8 @@
   .edu p { color: var(--muted); }
 
   /* Contact */
-  .contact { text-align: center; padding: 120px 0; }
   .contact h2 { margin-bottom: 16px; }
-  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 36px; }
-  .contact .cta { justify-content: center; }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 32px; }
   footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
   /* Reveal */
@@ -225,6 +223,66 @@
     .mq-item { font-size: 20px; }
     .job::before { display: none; }
   }
+
+  /* AI pipeline */
+  .pipe { display: flex; align-items: center; gap: 0; margin-bottom: 36px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 32px 28px; box-shadow: 0 10px 40px rgba(22,24,29,.05); overflow-x: auto; }
+  .node { flex: 0 0 auto; text-align: center; padding: 18px 20px; border-radius: 14px; border: 1px solid var(--line); background: #fbfaf7; min-width: 150px; }
+  .node .ico { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 12px;
+    background: rgba(15,143,128,.1); color: var(--accent); font-family: var(--mono); font-weight: 500; }
+  .node b { display: block; font-size: 15px; }
+  .node small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .node.ai { border-color: rgba(109,74,216,.35); background: linear-gradient(160deg, #f6f2ff, #fff); box-shadow: 0 0 0 0 rgba(109,74,216,.3); animation: glow 2.6s ease-in-out infinite; }
+  .node.ai .ico { background: rgba(109,74,216,.12); color: var(--accent-2); }
+  @keyframes glow { 50% { box-shadow: 0 0 0 10px rgba(109,74,216,0); } 0%,100% { box-shadow: 0 0 0 0 rgba(109,74,216,.25); } }
+  .wire { flex: 1 1 40px; min-width: 40px; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+  .wire i { position: absolute; top: -2px; left: -30%; width: 30%; height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2)); animation: flow 1.8s linear infinite; }
+  .wire:nth-of-type(4) i { animation-delay: .6s; } .wire:nth-of-type(6) i { animation-delay: 1.2s; }
+  @keyframes flow { to { left: 100%; } }
+  .ai-tag { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--accent-2); background: rgba(109,74,216,.08);
+    border: 1px solid rgba(109,74,216,.2); padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+
+  /* Contact highlight */
+  .contact { padding: 100px 0 120px; }
+  .cbox { position: relative; border-radius: 24px; padding: 64px 48px; background: var(--panel); isolation: isolate; text-align: center; overflow: hidden; }
+  .cbox::before { content: ""; position: absolute; inset: 0; border-radius: 24px; padding: 2px; z-index: -1;
+    background: conic-gradient(from var(--ang), var(--accent), var(--accent-2), #f5b14c, var(--accent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: spin 6s linear infinite; }
+  .cbox::after { content: ""; position: absolute; width: 520px; height: 520px; left: 50%; top: -260px; transform: translateX(-50%); z-index: -2;
+    background: radial-gradient(circle, rgba(109,74,216,.12), rgba(15,143,128,.08) 40%, transparent 70%); }
+  @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes spin { to { --ang: 360deg; } }
+  .cbox h2 { margin-bottom: 14px; }
+  .cbox .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: 8px 0 36px; text-align: left; }
+  .ccard { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 20px; border-radius: 14px; border: 1px solid var(--line);
+    background: #fbfaf7; transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .ccard { grid-column: span 2; }
+  .ccard:nth-child(-n+2) { grid-column: span 3; }
+  .ccard:hover { transform: translateY(-4px); border-color: rgba(15,143,128,.45); box-shadow: 0 12px 28px rgba(15,143,128,.12); }
+  .cico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 700; font-size: 16px; }
+  .ck { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .cv { font-weight: 500; font-size: 15px; word-break: break-all; }
+  .copy { position: absolute; top: 16px; right: 16px; font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; transition: all .2s; }
+  .copy:hover { color: var(--accent); border-color: var(--accent); }
+  .btn.big { font-size: 15px; padding: 16px 30px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    background: var(--text); color: #fff; font-family: var(--mono); font-size: 13px; padding: 10px 18px; border-radius: 10px; transition: all .3s; z-index: 50; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 760px) {
+    .cbox { padding: 44px 20px; }
+    .cgrid { grid-template-columns: 1fr; }
+    .ccard, .ccard:nth-child(-n+2) { grid-column: auto; }
+    .pipe { flex-direction: column; }
+    .wire { width: 2px; height: 34px; flex: 0 0 34px; min-width: 2px; }
+    .wire i { left: -2px; top: -30%; width: 6px; height: 30%; background: linear-gradient(180deg, transparent, var(--accent), var(--accent-2)); animation-name: flowv; }
+    @keyframes flowv { to { top: 100%; } }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
@@ -250,6 +308,7 @@
       <li><a href="#journey">Journey</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#ai">AI</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -257,9 +316,9 @@
 </nav>
 
 <header class="hero wrap">
-  <div class="tag"><span class="dot"></span> Available for freelance · Abu Dhabi, UAE</div>
+  <div class="tag"><span class="dot"></span> Backend × AI · Available for freelance · Abu Dhabi</div>
   <h1>Aashish Budania<br><span class="grad" id="typed">Backend Engineer.</span><span class="caret"></span></h1>
-  <p class="lead">Seven years building back-end systems across security, automotive, healthcare and fintech, with a focus on AWS, Docker and Kubernetes. At Salesforce I led a cloud decommissioning that saves about $1.5M a year in AWS costs.</p>
+  <p class="lead">Seven years building back-end systems across security, automotive, healthcare and fintech, with a focus on AWS, Docker and Kubernetes. Today I build the back-end that AI products run on at AI71, and I ship faster with AI-assisted engineering.</p>
   <div class="cta">
     <a href="#contact" class="btn primary">Get in touch →</a>
     <a href="https://linkedin.com/in/budania-aashish" target="_blank" rel="noopener" class="btn">LinkedIn</a>
@@ -428,9 +487,42 @@
   </div>
 </section>
 
+<section id="ai">
+  <div class="wrap">
+    <div class="label">// 04 — ai × backend</div>
+    <h2>Where AI meets the back-end</h2>
+    <div class="pipe reveal" aria-label="Data flows from sources through ingestion and APIs to LLM-powered products">
+      <div class="node"><span class="ico">⇢</span><b>Millions of sources</b><small>raw data</small></div>
+      <div class="wire"><i></i></div>
+      <div class="node"><span class="ico">⚡</span><b>Ingestion</b><small>NATS · Redis</small></div>
+      <div class="wire"><i></i></div>
+      <div class="node"><span class="ico">{ }</span><b>APIs</b><small>FastAPI · Postgres</small></div>
+      <div class="wire"><i></i></div>
+      <div class="node ai"><span class="ico">✦</span><b>LLMs</b><small>AI products</small></div>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ai-tag">AI71</div>
+        <h4>Back-end for AI products</h4>
+        <p>REST and event-driven services with auth, rate limiting and filtering, fed by a fault-tolerant ingestion pipeline for data from millions of sources.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ai-tag">LLMs</div>
+        <h4>LLMs in the stack</h4>
+        <p>LLM work across my recent roles at AI71, Oracle Health and Salesforce, connected to production APIs, data stores and testing workflows.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ai-tag">Claude Code · Codex</div>
+        <h4>AI-assisted engineering</h4>
+        <p>I use Claude Code and Codex every day to design, review and test code faster, while keeping the bar on reliability and security.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="skills">
   <div class="wrap">
-    <div class="label">// 04 — toolkit</div>
+    <div class="label">// 05 — toolkit</div>
     <h2>Skills</h2>
     <div class="years reveal">
       <div class="yr"><span>Python</span><i style="--w:100%"></i><b>7 yrs</b></div>
@@ -461,7 +553,7 @@
       </div>
     </div>
 
-    <div class="label" style="margin-top:72px">// 05 — education</div>
+    <div class="label" style="margin-top:72px">// 06 — education</div>
     <div class="edu reveal">
       <div>
         <h3>National Institute of Technology Karnataka (NITK), Surathkal</h3>
@@ -474,20 +566,36 @@
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="label">// 06 — contact</div>
-    <h2>Let's build something.</h2>
-    <p>Open to senior backend, platform and freelance work. Reach me by email, phone or WhatsApp.</p>
-    <div class="cta">
-      <a href="mailto:ashishbudania98@gmail.com" class="btn primary">ashishbudania98@gmail.com</a>
-      <a href="tel:+919483728447" class="btn">+91 94837 28447</a>
-      <a href="https://wa.me/919483728447" target="_blank" rel="noopener" class="btn">WhatsApp</a>
-      <a href="https://linkedin.com/in/budania-aashish" target="_blank" rel="noopener" class="btn">LinkedIn</a>
-      <a href="https://github.com/budania-aashish" target="_blank" rel="noopener" class="btn">GitHub</a>
+    <div class="cbox reveal">
+      <div class="label">// 07 — contact</div>
+      <h2>Let's build something <span class="grad">intelligent.</span></h2>
+      <p>Open to senior backend, platform and AI-infrastructure roles, plus freelance projects. Based in Abu Dhabi (UTC+4), happy to work remotely.</p>
+      <div class="cgrid">
+        <a class="ccard" href="mailto:ashishbudania98@gmail.com">
+          <span class="cico">✉</span><span class="ck">Email</span><span class="cv">ashishbudania98@gmail.com</span>
+          <button class="copy" data-copy="ashishbudania98@gmail.com" aria-label="Copy email">Copy</button>
+        </a>
+        <a class="ccard" href="tel:+919483728447">
+          <span class="cico">☎</span><span class="ck">Phone</span><span class="cv">+91 94837 28447</span>
+          <button class="copy" data-copy="+919483728447" aria-label="Copy phone number">Copy</button>
+        </a>
+        <a class="ccard" href="https://wa.me/919483728447" target="_blank" rel="noopener">
+          <span class="cico">💬</span><span class="ck">WhatsApp</span><span class="cv">Message me →</span>
+        </a>
+        <a class="ccard" href="https://linkedin.com/in/budania-aashish" target="_blank" rel="noopener">
+          <span class="cico">in</span><span class="ck">LinkedIn</span><span class="cv">/in/budania-aashish →</span>
+        </a>
+        <a class="ccard" href="https://github.com/budania-aashish" target="_blank" rel="noopener">
+          <span class="cico">⌥</span><span class="ck">GitHub</span><span class="cv">@budania-aashish →</span>
+        </a>
+      </div>
+      <a href="mailto:ashishbudania98@gmail.com?subject=Project%20enquiry" class="btn primary big">Start a conversation →</a>
     </div>
   </div>
 </section>
 
-<footer>© <span id="y"></span> Aashish Budania · Built with plain HTML &amp; CSS, hosted on GitHub Pages</footer>
+<div class="toast" id="toast">Copied ✓</div>
+<footer>© <span id="y"></span> Aashish Budania · Built with plain HTML, CSS and a little help from AI · hosted on GitHub Pages</footer>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
@@ -499,7 +607,7 @@
   /* ---------- Typing headline ---------- */
   (() => {
     const el = document.getElementById('typed');
-    const words = ['Backend Engineer.', 'Cloud Architect.', 'API Designer.', 'Platform Builder.'];
+    const words = ['Backend Engineer.', 'AI Platform Builder.', 'Cloud Architect.', 'LLM-powered APIs.'];
     let w = 0, i = words[0].length, del = true;
     const tick = () => {
       const word = words[w];
@@ -588,6 +696,17 @@
     }
     document.getElementById('replay').addEventListener('click', () => play());
   })();
+
+
+  /* ---------- Copy buttons ---------- */
+  const toast = document.getElementById('toast');
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    navigator.clipboard?.writeText(b.dataset.copy).then(() => {
+      b.textContent = 'Copied'; toast.classList.add('show');
+      setTimeout(() => { b.textContent = 'Copy'; toast.classList.remove('show'); }, 1600);
+    });
+  }));
 
   /* ---------- Card tilt ---------- */
   document.querySelectorAll('.card').forEach(c => {
