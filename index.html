@@ -379,7 +379,10 @@
   .bx-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
   .bx-top .sico { margin: 0; }
   .bx-top b { font-size: 36px; letter-spacing: -0.03em; line-height: 1; }
-  .bx-k { color: var(--muted); font-size: 14px; }
+  .bx-k { color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+  .bx-k strong { display: block; color: var(--text); font-size: 16px; font-weight: 600; }
+  .mix { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
+  .mix span { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(109,74,216,.07); border: 1px solid rgba(109,74,216,.18); color: #5b3cc4; }
   .bx p { color: #3a3f48; font-size: 15px; }
   .bx-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
   .bx-tags span { font-family: var(--mono); font-size: 11.5px; padding: 4px 9px; border-radius: 6px; background: rgba(15,143,128,.08); color: var(--accent); }
@@ -608,7 +611,7 @@
     <ul>
       <li><a href="#experience" class="nl c-violet" data-sec="experience"><span class="ni"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg></span><span class="nt">Experience</span></a></li>
       <li><a href="#skills" class="nl c-amber" data-sec="skills"><span class="ni"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span><span class="nt">Skills</span></a></li>
-      <li><a href="https://drive.google.com/file/d/1Z_BG_XbmByCON0TfJfmXzVWP97SgeAZ-/view?usp=sharing" target="_blank" rel="noopener" class="nl c-rose"><span class="ni"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="nt">Resume</span></a></li>
+      <li><a href="https://drive.google.com/file/d/1-dCjEUPawMzinKr5CNbW7-dMHxAmLwVo/view?usp=sharing" target="_blank" rel="noopener" class="nl c-rose"><span class="ni"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="nt">Resume</span></a></li>
       <li><a href="#contact" class="nl c-blue" data-sec="contact"><span class="ni"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="nt">Contact</span></a></li>
     </ul>
   </div>
@@ -625,7 +628,7 @@
   <p class="lead">Seven years building back-end systems across security, automotive, healthcare and fintech, with a focus on <b>systems built for scale</b> and <b>rapid delivery with AI and automation</b>, using modern frameworks and tools such as FastAPI, Django, Spring Boot, AWS, Azure, Docker, Kubernetes, Helm, CI/CD, Kafka, NATS, MySQL, MongoDB, Jira and Linear. Today I build the back-end behind AI products at AI71.</p>
   <div class="cta">
     <a href="#contact" class="btn primary">Get in touch →</a>
-    <a href="https://drive.google.com/file/d/1Z_BG_XbmByCON0TfJfmXzVWP97SgeAZ-/view?usp=sharing" target="_blank" rel="noopener" class="btn resume">⬇ Resume</a>
+    <a href="https://drive.google.com/file/d/1-dCjEUPawMzinKr5CNbW7-dMHxAmLwVo/view?usp=sharing" target="_blank" rel="noopener" class="btn resume">⬇ Resume</a>
     <a href="https://www.linkedin.com/in/aashish-budania/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
     <a href="https://github.com/budania-aashish" target="_blank" rel="noopener" class="btn">GitHub</a>
   </div>
@@ -639,7 +642,7 @@
 
   <div class="bento">
     <div class="bx b-years reveal">
-      <div class="bx-top"><span class="sico">⏱</span><b data-to="7" data-suf="+">7+</b><span class="bx-k">years in production back-ends</span></div>
+      <div class="bx-top"><span class="sico">⏱</span><b data-to="7" data-suf="+">7+</b><span class="bx-k"><strong>years of experience</strong>building production-grade applications</span></div>
       <p>Since 2019 I've built APIs and platforms that have to stay up: bank-grade auth in fintech, a consumer site serving 2M+ requests a day, perimeter security at Salesforce, clinical workflows at Oracle Health, and today the event-driven back-end behind AI products at AI71.</p>
       <div class="bx-tags"><span>Event-driven</span><span>Distributed systems</span><span>Cloud-native</span><span>High traffic</span><span>🇮🇳 India</span><span>🇦🇪 UAE</span></div>
     </div>
@@ -649,11 +652,12 @@
       <a href="#skills" class="bx-link">See the full toolkit →</a>
     </div>
     <div class="bx b-co reveal">
-      <div class="bx-top"><span class="sico">🏢</span><b data-to="5">5</b><span class="bx-k">companies</span></div>
+      <div class="bx-top"><span class="sico">🏢</span><b data-to="5">5</b><span class="bx-k"><strong>companies</strong>a mix of global MNCs, startups and mid-size firms</span></div>
+      <div class="mix"><span>🌐 Global MNCs</span><span>🚀 Startups</span><span>🏢 Mid-size companies</span></div>
       <div class="co-list" id="coList"></div>
     </div>
     <div class="bx b-ind reveal">
-      <div class="bx-top"><span class="sico">✦</span><b data-to="5">5</b><span class="bx-k">industries</span></div>
+      <div class="bx-top"><span class="sico">✦</span><b data-to="5">5</b><span class="bx-k"><strong>industries</strong>versatile product-company experience</span></div>
       <div class="ind-grid">
         <div class="ind"><span>🤖</span><b>AI &amp; Defence</b><small>AI71</small></div>
         <div class="ind"><span>🛡</span><b>Security</b><small>Salesforce</small></div>
@@ -817,7 +821,7 @@
           <span class="cico">⌥</span><span class="ck">GitHub</span><span class="cv">@budania-aashish →</span>
         </a>
       </div>
-      <div class="cta" style="justify-content:center"><a href="mailto:ashishbudania98@gmail.com?subject=Backend%20%26%20AI%20opportunity" class="btn primary big">Start a conversation →</a><a href="https://drive.google.com/file/d/1Z_BG_XbmByCON0TfJfmXzVWP97SgeAZ-/view?usp=sharing" target="_blank" rel="noopener" class="btn big resume">⬇ View resume</a></div>
+      <div class="cta" style="justify-content:center"><a href="mailto:ashishbudania98@gmail.com?subject=Backend%20%26%20AI%20opportunity" class="btn primary big">Start a conversation →</a><a href="https://drive.google.com/file/d/1-dCjEUPawMzinKr5CNbW7-dMHxAmLwVo/view?usp=sharing" target="_blank" rel="noopener" class="btn big resume">⬇ View resume</a></div>
     </div>
   </div>
 </section>
