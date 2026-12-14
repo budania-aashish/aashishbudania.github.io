@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aashish Budania — Senior Backend Engineer</title>
-<meta name="description" content="Aashish Budania — Senior Software Engineer with 7 years of experience building backend systems, APIs and cloud infrastructure across security, health-care, automotive and fin-tech.">
+<meta name="description" content="Aashish Budania — Senior Software Engineer in Abu Dhabi with 7 years building back-end systems, APIs and cloud infrastructure across security, healthcare, automotive and fintech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0d10;
-    --panel: #12151a;
-    --line: #1f242c;
-    --text: #e6e8eb;
-    --muted: #8b93a1;
-    --accent: #5eead4;
-    --accent-2: #a78bfa;
+    --bg: #fafaf7;
+    --panel: #ffffff;
+    --line: #e7e5e0;
+    --text: #16181d;
+    --muted: #5f6672;
+    --accent: #0f8f80;
+    --accent-2: #6d4ad8;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
     --sans: 'Space Grotesk', system-ui, sans-serif;
   }
@@ -37,7 +37,7 @@
       linear-gradient(90deg, var(--line) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse at top, #000 10%, transparent 70%);
-    opacity: .5;
+    opacity: .7;
     pointer-events: none;
     z-index: -1;
   }
@@ -48,7 +48,7 @@
   nav {
     position: sticky; top: 0; z-index: 10;
     backdrop-filter: blur(12px);
-    background: rgba(11,13,16,.75);
+    background: rgba(250,250,247,.82);
     border-bottom: 1px solid var(--line);
   }
   nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
@@ -63,10 +63,10 @@
   .tag {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--mono); font-size: 13px; color: var(--accent);
-    border: 1px solid rgba(94,234,212,.3); border-radius: 999px;
+    border: 1px solid rgba(15,143,128,.3); background: rgba(15,143,128,.06); border-radius: 999px;
     padding: 6px 14px; margin-bottom: 28px;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px rgba(15,143,128,.5); animation: pulse 2s infinite; }
   @keyframes pulse { 50% { opacity: .4; } }
   h1 { font-size: clamp(44px, 8vw, 84px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; }
   h1 .grad {
@@ -80,12 +80,13 @@
     padding: 12px 22px; border-radius: 8px;
     border: 1px solid var(--line); transition: all .2s;
   }
-  .btn.primary { background: var(--accent); color: #04211d; border-color: var(--accent); font-weight: 500; }
-  .btn.primary:hover { box-shadow: 0 0 24px rgba(94,234,212,.4); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 500; }
+  .btn.primary:hover { box-shadow: 0 6px 20px rgba(15,143,128,.3); }
+  .btn:not(.primary) { background: var(--panel); }
   .btn:not(.primary):hover { border-color: var(--muted); }
 
   .stats {
-    margin-top: 80px;
+    margin-top: 80px; box-shadow: 0 1px 2px rgba(22,24,29,.04);
     display: grid; grid-template-columns: repeat(4, 1fr);
     border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
     background: var(--panel);
@@ -114,14 +115,14 @@
   .proj { margin-top: 18px; }
   .proj h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
   .job ul { list-style: none; }
-  .job li { position: relative; padding-left: 20px; color: #c5cad3; margin-bottom: 6px; }
+  .job li { position: relative; padding-left: 20px; color: #3a3f48; margin-bottom: 6px; }
   .job li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .chip {
     font-family: var(--mono); font-size: 12px;
     padding: 4px 10px; border-radius: 6px;
-    background: rgba(167,139,250,.08); color: #c4b5fd;
-    border: 1px solid rgba(167,139,250,.2);
+    background: rgba(109,74,216,.07); color: #5b3cc4;
+    border: 1px solid rgba(109,74,216,.18);
   }
 
   /* Highlights */
@@ -130,7 +131,7 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
     padding: 28px; transition: transform .25s, border-color .25s;
   }
-  .card:hover { transform: translateY(-4px); border-color: rgba(94,234,212,.4); }
+  .card:hover { transform: translateY(-4px); border-color: rgba(15,143,128,.4); box-shadow: 0 12px 30px rgba(22,24,29,.06); }
   .card .num { font-size: 40px; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
   .card h4 { margin: 8px 0; font-size: 17px; }
   .card p { color: var(--muted); font-size: 15px; }
@@ -139,8 +140,16 @@
   .skillgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .skillbox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
   .skillbox h4 { font-family: var(--mono); font-size: 13px; color: var(--muted); font-weight: 400; margin-bottom: 14px; }
-  .skillbox .chip { background: rgba(94,234,212,.06); color: var(--text); border-color: var(--line); font-size: 13px; padding: 6px 12px; }
+  .skillbox .chip { background: #f4f3ef; color: var(--text); border-color: var(--line); font-size: 13px; padding: 6px 12px; }
 
+  .years { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; margin-bottom: 40px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+  .yr { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 14px; font-size: 14px; }
+  .yr b { font-family: var(--mono); font-weight: 400; color: var(--muted); font-size: 12px; text-align: right; }
+  .yr i { height: 6px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+  .yr i::after { content: ""; position: absolute; inset: 0; width: 0; border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.2s ease; }
+  .years.in .yr i::after { width: var(--w); }
   /* Education */
   .edu { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
     background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
@@ -165,7 +174,7 @@
     .stat:nth-child(2) { border-right: none; }
     .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     .job { grid-template-columns: 1fr; gap: 8px; }
-    .cards, .skillgrid { grid-template-columns: 1fr; }
+    .cards, .skillgrid, .years { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -184,13 +193,13 @@
 </nav>
 
 <header class="hero wrap">
-  <div class="tag"><span class="dot"></span> Senior Engineer · Abu Dhabi, UAE</div>
+  <div class="tag"><span class="dot"></span> Available for freelance · Abu Dhabi, UAE</div>
   <h1>Aashish Budania<br><span class="grad">Backend &amp; Cloud Engineer.</span></h1>
-  <p class="lead">I design backend systems, APIs and cloud infrastructure that scale. 7 years across security, health-care, automotive and fin-tech at companies like Salesforce and Oracle Health.</p>
+  <p class="lead">Seven years building back-end systems across security, automotive, healthcare and fintech, with a focus on AWS, Docker and Kubernetes. At Salesforce I led a cloud decommissioning that saves about $1.5M a year in AWS costs.</p>
   <div class="cta">
     <a href="#contact" class="btn primary">Get in touch →</a>
     <a href="https://linkedin.com/in/budania-aashish" target="_blank" rel="noopener" class="btn">LinkedIn</a>
-    <a href="https://github.com/Aashish-budania" target="_blank" rel="noopener" class="btn">GitHub</a>
+    <a href="https://github.com/budania-aashish" target="_blank" rel="noopener" class="btn">GitHub</a>
   </div>
 
   <div class="stats reveal">
@@ -207,27 +216,30 @@
     <h2>Where I've worked</h2>
 
     <div class="job reveal">
-      <div class="when">Jul 2025 — Present<span class="loc">Abu Dhabi</span></div>
+      <div class="when">2026 — Present<span class="loc">Abu Dhabi</span></div>
       <div>
         <h3><span class="co">AI71</span></h3>
-        <div class="role">Senior Engineer</div>
+        <div class="role">Senior Software Engineer</div>
         <ul>
-          <li>Senior backend engineer designing and building systems for the Ministry of Defence in a fast-paced environment.</li>
-          <li>Designed and implemented an event-driven system using FastAPI, Redis, NATS, Postgres, AWS and Kubernetes.</li>
+          <li>Built a back-end platform of REST APIs and event-driven services, covering filtering, authentication, rate limiting and third-party integrations.</li>
+          <li>Built a fault-tolerant ingestion pipeline for data from millions of sources.</li>
+          <li>Owned bug tracking, code reviews and documentation using Linear, GitLab and Notion.</li>
         </ul>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip">NATS</span><span class="chip">Postgres</span><span class="chip">AWS</span><span class="chip">Kubernetes</span></div>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">Python 3</span><span class="chip">Redis</span><span class="chip">NATS</span><span class="chip">PostgreSQL</span><span class="chip">Amazon S3</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">LLMs</span><span class="chip">Swagger</span></div>
       </div>
     </div>
 
     <div class="job reveal">
-      <div class="when">Jul 2025 — Mar 2026<span class="loc">Remote / Bangalore</span></div>
+      <div class="when">2025 — 2026<span class="loc">Remote / Bangalore</span></div>
       <div>
-        <h3><span class="co">Oracle Health</span> — OHAI</h3>
+        <h3><span class="co">Oracle Health</span></h3>
         <div class="role">Senior Member of Technical Staff (SMTS)</div>
         <ul>
-          <li>Senior engineer on the Oracle Health Order Management team.</li>
-          <li>Designed and implemented a backend API testing framework with automated E2E and MAT tests.</li>
+          <li>Back-end engineer on the Order Management team, working on clinical order workflows.</li>
+          <li>Designed an API testing framework with automated E2E and MAT suites.</li>
+          <li>Integrated automated API tests into the delivery workflow.</li>
         </ul>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Micronaut</span><span class="chip">Selenium</span><span class="chip">MySQL</span><span class="chip">LLMs</span></div>
       </div>
     </div>
 
@@ -238,7 +250,7 @@
         <div class="role">Member of Technical Staff</div>
         <div class="proj">
           <h4>Cipher Scan Migration</h4>
-          <ul><li>Designed and implemented Cipher Scanning as a perimeter security control, strengthening Salesforce security.</li></ul>
+          <ul><li>Built cipher scanning to detect weak TLS ciphers as a perimeter security control.</li></ul>
         </div>
         <div class="proj">
           <h4>Decommissioning of DCS</h4>
@@ -250,11 +262,11 @@
         <div class="proj">
           <h4>Dynamic Container Scanning</h4>
           <ul>
-            <li>Led the FKP migration for Dynamic Container Scanning services.</li>
+            <li>Led the migration of container scanning services to FKP, Salesforce's Kubernetes-based platform.</li>
             <li>Handled security patching, 3PP patching, dependency updates and bug fixes.</li>
           </ul>
         </div>
-        <div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">Spring Boot</span><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">Helm</span><span class="chip">Spinnaker</span></div>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Jenkins</span><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">Helm</span><span class="chip">Spinnaker</span></div>
       </div>
     </div>
 
@@ -273,25 +285,25 @@
         <div class="proj">
           <h4>Consumer Website</h4>
           <ul>
-            <li>Built optimized features for a high-traffic consumer site handling 2M+ daily requests.</li>
-            <li>Cut API response times 4–10× with a SQL BinLog service for cache invalidation.</li>
+            <li>Built async pipelines with Kafka, Celery and Redis for a consumer site handling 2M+ daily requests.</li>
+            <li>Cut API response times 4–10× with a binlog-based Redis cache-invalidation service.</li>
           </ul>
         </div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">Celery</span><span class="chip">Jenkins</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">Celery</span><span class="chip">ECS</span><span class="chip">EKS</span></div>
       </div>
     </div>
 
     <div class="job reveal">
       <div class="when">Nov 2019 — Oct 2020<span class="loc">Mumbai</span></div>
       <div>
-        <h3><span class="co">Karza Technologies</span></h3>
+        <h3><span class="co">Perfios</span> (Karza Technologies)</h3>
         <div class="role">Backend Engineer</div>
         <ul>
           <li>Migrated financial applications to Axis Bank's managed infrastructure.</li>
-          <li>Built a secure user and client management system.</li>
-          <li>Designed an authorization middleware (Auth Interceptor) to protect sensitive network keys for Karza UI.</li>
+          <li>Built a user and client management system with role-based access control.</li>
+          <li>Built authorization middleware for the Karza UI that kept network keys off the client side.</li>
         </ul>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">MongoDB</span><span class="chip">AWS</span><span class="chip">Nginx</span><span class="chip">Serverless</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">MongoDB</span><span class="chip">AWS Lambda</span><span class="chip">API Gateway</span><span class="chip">Nginx</span></div>
       </div>
     </div>
   </div>
@@ -313,9 +325,9 @@
         <p>Built a MySQL BinLog-driven cache-invalidation service for a consumer site serving 2M+ requests a day.</p>
       </div>
       <div class="card reveal">
-        <div class="num">0→1</div>
-        <h4>Event-driven platform</h4>
-        <p>Designed a defence-grade event-driven system on FastAPI, NATS, Redis and Postgres, deployed on Kubernetes.</p>
+        <div class="num">M+</div>
+        <h4>Sources ingested</h4>
+        <p>Built a fault-tolerant ingestion pipeline and event-driven platform on FastAPI, NATS, Redis and Postgres, running on Kubernetes.</p>
       </div>
     </div>
   </div>
@@ -325,22 +337,32 @@
   <div class="wrap">
     <div class="label">// 03 — toolkit</div>
     <h2>Skills</h2>
+    <div class="years reveal">
+      <div class="yr"><span>Python</span><i style="--w:100%"></i><b>7 yrs</b></div>
+      <div class="yr"><span>MySQL</span><i style="--w:100%"></i><b>7 yrs</b></div>
+      <div class="yr"><span>PostgreSQL</span><i style="--w:100%"></i><b>7 yrs</b></div>
+      <div class="yr"><span>AWS</span><i style="--w:86%"></i><b>6 yrs</b></div>
+      <div class="yr"><span>Docker</span><i style="--w:71%"></i><b>5 yrs</b></div>
+      <div class="yr"><span>Kubernetes</span><i style="--w:57%"></i><b>4 yrs</b></div>
+      <div class="yr"><span>Django</span><i style="--w:57%"></i><b>4 yrs</b></div>
+      <div class="yr"><span>FastAPI</span><i style="--w:43%"></i><b>3 yrs</b></div>
+    </div>
     <div class="skillgrid">
       <div class="skillbox reveal">
         <h4>languages &amp; frameworks</h4>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Flask</span><span class="chip">Spring Boot</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Flask</span><span class="chip">Spring Boot</span><span class="chip">Micronaut</span></div>
       </div>
       <div class="skillbox reveal">
         <h4>data &amp; messaging</h4>
-        <div class="chips"><span class="chip">Postgres</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">NATS</span><span class="chip">Celery</span></div>
+        <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">Amazon S3</span><span class="chip">Kafka</span><span class="chip">NATS</span><span class="chip">Celery</span></div>
       </div>
       <div class="skillbox reveal">
         <h4>cloud &amp; infrastructure</h4>
-        <div class="chips"><span class="chip">AWS</span><span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">Helm</span><span class="chip">Serverless</span></div>
+        <div class="chips"><span class="chip">AWS</span><span class="chip">EKS</span><span class="chip">ECS</span><span class="chip">Lambda</span><span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">Helm</span></div>
       </div>
       <div class="skillbox reveal">
-        <h4>ci/cd &amp; observability</h4>
-        <div class="chips"><span class="chip">Jenkins</span><span class="chip">Spinnaker</span><span class="chip">Grafana</span><span class="chip">JUnit</span><span class="chip">E2E Testing</span></div>
+        <h4>ci/cd, testing &amp; ai</h4>
+        <div class="chips"><span class="chip">Jenkins</span><span class="chip">Spinnaker</span><span class="chip">Grafana</span><span class="chip">JUnit</span><span class="chip">Selenium</span><span class="chip">Swagger</span><span class="chip">LLMs</span><span class="chip">Claude Code</span><span class="chip">Codex</span></div>
       </div>
     </div>
 
@@ -359,10 +381,13 @@
   <div class="wrap">
     <div class="label">// 05 — contact</div>
     <h2>Let's build something.</h2>
-    <p>Open to senior backend, platform and freelance work. The fastest way to reach me is email.</p>
+    <p>Open to senior backend, platform and freelance work. Reach me by email, phone or WhatsApp.</p>
     <div class="cta">
       <a href="mailto:ashishbudania98@gmail.com" class="btn primary">ashishbudania98@gmail.com</a>
+      <a href="tel:+919483728447" class="btn">+91 94837 28447</a>
+      <a href="https://wa.me/919483728447" target="_blank" rel="noopener" class="btn">WhatsApp</a>
       <a href="https://linkedin.com/in/budania-aashish" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+      <a href="https://github.com/budania-aashish" target="_blank" rel="noopener" class="btn">GitHub</a>
     </div>
   </div>
 </section>
