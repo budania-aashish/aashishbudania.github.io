@@ -167,6 +167,69 @@
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
+
+  /* Typing caret */
+  .caret { display:inline-block; width:4px; height:.85em; margin-left:6px; vertical-align:-0.05em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Marquee */
+  .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); padding: 22px 0;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .mq-track { display: flex; gap: 36px; width: max-content; animation: scroll 32s linear infinite; align-items: center; }
+  .marquee:hover .mq-track { animation-play-state: paused; }
+  .mq-item { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #b8b4ab; transition: color .3s; white-space: nowrap; }
+  .mq-item:hover { color: var(--text); }
+  .mq-sep { color: var(--accent); font-size: 14px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Journey */
+  .jgrid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: start; }
+  .mapbox { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: 0 10px 40px rgba(22,24,29,.05); }
+  #map { width: 100%; height: auto; display: block; }
+  .sea { font-family: var(--mono); font-size: 15px; letter-spacing: .35em; fill: #c9c5bc; }
+  .pin circle.ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .pin circle.core { fill: #fff; stroke: #c9c5bc; stroke-width: 3; transition: all .4s; }
+  .pin text { font-family: var(--sans); font-size: 25px; font-weight: 700; fill: #b8b4ab; transition: fill .4s; }
+  .pin text.sub { font-family: var(--mono); font-size: 15px; font-weight: 400; }
+  .pin.on circle.core { fill: var(--accent); stroke: #fff; }
+  .pin.on text { fill: var(--text); }
+  .pin.on text.sub { fill: var(--accent); }
+  .pin.on circle.ring { animation: ripple 2.2s ease-out infinite; }
+  @keyframes ripple { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+  .btn.small { position: absolute; left: 18px; bottom: 18px; font-size: 12px; padding: 8px 14px; }
+
+  .stops { list-style: none; position: relative; }
+  .stops::before { content: ""; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+  .stop { position: relative; padding: 0 0 26px 52px; opacity: .35; transform: translateX(12px); transition: opacity .5s, transform .5s; cursor: pointer; }
+  .stop.on { opacity: 1; transform: none; }
+  .stop .bullet { position: absolute; left: 4px; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--panel); border: 2px solid var(--line);
+    display: grid; place-items: center; font-family: var(--mono); font-size: 11px; color: var(--muted); transition: all .4s; }
+  .stop.on .bullet { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 6px rgba(15,143,128,.12); }
+  .stop .yr { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .stop h4 { font-size: 19px; margin: 2px 0; }
+  .stop p { color: var(--muted); font-size: 14px; }
+  .stop.current h4::after { content: "now"; margin-left: 10px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: #fff; background: var(--accent-2); padding: 2px 8px; border-radius: 999px; vertical-align: 3px; }
+
+  /* Experience: animated left border */
+  .job { position: relative; }
+  .job::before { content: ""; position: absolute; left: -24px; top: 32px; width: 3px; height: 0; border-radius: 2px;
+    background: linear-gradient(var(--accent), var(--accent-2)); transition: height 1s ease .2s; }
+  .job.in::before { height: calc(100% - 64px); }
+  .job h3 .co { position: relative; }
+
+  /* Tilt cards */
+  .card { transform-style: preserve-3d; will-change: transform; }
+
+  @media (max-width: 760px) {
+    .jgrid { grid-template-columns: 1fr; }
+    .mq-item { font-size: 20px; }
+    .job::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
   @media (max-width: 760px) {
     nav ul { display: none; }
     .hero { padding: 80px 0 60px; }
@@ -184,6 +247,7 @@
   <div class="wrap">
     <a href="#" class="logo">aashish<span>.dev</span></a>
     <ul>
+      <li><a href="#journey">Journey</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#highlights">Highlights</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -194,7 +258,7 @@
 
 <header class="hero wrap">
   <div class="tag"><span class="dot"></span> Available for freelance · Abu Dhabi, UAE</div>
-  <h1>Aashish Budania<br><span class="grad">Backend &amp; Cloud Engineer.</span></h1>
+  <h1>Aashish Budania<br><span class="grad" id="typed">Backend Engineer.</span><span class="caret"></span></h1>
   <p class="lead">Seven years building back-end systems across security, automotive, healthcare and fintech, with a focus on AWS, Docker and Kubernetes. At Salesforce I led a cloud decommissioning that saves about $1.5M a year in AWS costs.</p>
   <div class="cta">
     <a href="#contact" class="btn primary">Get in touch →</a>
@@ -203,16 +267,47 @@
   </div>
 
   <div class="stats reveal">
-    <div class="stat"><b>7+</b><small>Years experience</small></div>
-    <div class="stat"><b>$1.5M</b><small>Yearly AWS savings</small></div>
-    <div class="stat"><b>2M+</b><small>Daily requests served</small></div>
-    <div class="stat"><b>4–10×</b><small>Faster API responses</small></div>
+    <div class="stat"><b data-to="7" data-suf="+">7+</b><small>Years experience</small></div>
+    <div class="stat"><b data-to="1.5" data-pre="$" data-suf="M" data-dec="1">$1.5M</b><small>Yearly AWS savings</small></div>
+    <div class="stat"><b data-to="2" data-suf="M+">2M+</b><small>Daily requests served</small></div>
+    <div class="stat"><b data-to="10" data-pre="4–" data-suf="×">4–10×</b><small>Faster API responses</small></div>
   </div>
 </header>
 
+<div class="marquee" aria-label="Companies">
+  <div class="mq-track"><span class="mq-item">AI71</span><span class="mq-sep">✦</span><span class="mq-item">Oracle Health</span><span class="mq-sep">✦</span><span class="mq-item">Salesforce</span><span class="mq-sep">✦</span><span class="mq-item">Spinny</span><span class="mq-sep">✦</span><span class="mq-item">Perfios</span><span class="mq-sep">✦</span><span class="mq-item">Karza Technologies</span><span class="mq-sep">✦</span><span class="mq-item">NITK Surathkal</span><span class="mq-sep">✦</span><span class="mq-item">AI71</span><span class="mq-sep">✦</span><span class="mq-item">Oracle Health</span><span class="mq-sep">✦</span><span class="mq-item">Salesforce</span><span class="mq-sep">✦</span><span class="mq-item">Spinny</span><span class="mq-sep">✦</span><span class="mq-item">Perfios</span><span class="mq-sep">✦</span><span class="mq-item">Karza Technologies</span><span class="mq-sep">✦</span><span class="mq-item">NITK Surathkal</span><span class="mq-sep">✦</span></div>
+</div>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="label">// 01 — journey</div>
+    <h2>Five cities, five chapters</h2>
+    <div class="jgrid">
+      <div class="mapbox">
+        <svg id="map" viewBox="150 50 820 630" role="img" aria-label="Route from Surathkal to Mumbai, Gurgaon, Bangalore and Abu Dhabi">
+          <defs>
+            <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#d9d6cf"/></pattern>
+            <linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#6d4ad8"/><stop offset="1" stop-color="#0f8f80"/></linearGradient>
+          </defs>
+          <rect x="150" y="50" width="820" height="630" fill="url(#dots)"/>
+          <text x="380" y="500" class="sea">ARABIAN SEA</text>
+          <text x="175" y="130" class="sea">ARABIAN GULF</text>
+          <text x="640" y="250" class="sea">INDIA</text>
+          <path id="routeBase" d="M802 580 Q 760 500 757 397 Q 780 230 856 115 Q 930 350 873 580 Q 560 600 223 235" fill="none" stroke="#e2dfd8" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <path id="route" d="M802 580 Q 760 500 757 397 Q 780 230 856 115 Q 930 350 873 580 Q 560 600 223 235" fill="none" stroke="url(#routeGrad)" stroke-width="4" stroke-linecap="round"/>
+          <g id="pins"></g>
+          <g id="plane"><circle r="20" fill="#fff" stroke="#0f8f80" stroke-width="2.5"/><text text-anchor="middle" dy="7" font-size="21" fill="#0f8f80">✈</text></g>
+        </svg>
+        <button id="replay" class="btn small">↻ Replay journey</button>
+      </div>
+      <ol class="stops" id="stops"></ol>
+    </div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="wrap">
-    <div class="label">// 01 — experience</div>
+    <div class="label">// 02 — experience</div>
     <h2>Where I've worked</h2>
 
     <div class="job reveal">
@@ -311,7 +406,7 @@
 
 <section id="highlights">
   <div class="wrap">
-    <div class="label">// 02 — impact</div>
+    <div class="label">// 03 — impact</div>
     <h2>Selected highlights</h2>
     <div class="cards">
       <div class="card reveal">
@@ -335,7 +430,7 @@
 
 <section id="skills">
   <div class="wrap">
-    <div class="label">// 03 — toolkit</div>
+    <div class="label">// 04 — toolkit</div>
     <h2>Skills</h2>
     <div class="years reveal">
       <div class="yr"><span>Python</span><i style="--w:100%"></i><b>7 yrs</b></div>
@@ -366,7 +461,7 @@
       </div>
     </div>
 
-    <div class="label" style="margin-top:72px">// 04 — education</div>
+    <div class="label" style="margin-top:72px">// 05 — education</div>
     <div class="edu reveal">
       <div>
         <h3>National Institute of Technology Karnataka (NITK), Surathkal</h3>
@@ -379,7 +474,7 @@
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="label">// 05 — contact</div>
+    <div class="label">// 06 — contact</div>
     <h2>Let's build something.</h2>
     <p>Open to senior backend, platform and freelance work. Reach me by email, phone or WhatsApp.</p>
     <div class="cta">
@@ -400,6 +495,108 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Typing headline ---------- */
+  (() => {
+    const el = document.getElementById('typed');
+    const words = ['Backend Engineer.', 'Cloud Architect.', 'API Designer.', 'Platform Builder.'];
+    let w = 0, i = words[0].length, del = true;
+    const tick = () => {
+      const word = words[w];
+      el.textContent = word.slice(0, i);
+      if (del) { i--; if (i === 0) { del = false; w = (w + 1) % words.length; } }
+      else { i++; if (i > words[w].length) { del = true; return setTimeout(tick, 1800); } }
+      setTimeout(tick, del ? 45 : 85);
+    };
+    setTimeout(tick, 2200);
+  })();
+
+  /* ---------- Count-up stats ---------- */
+  const countUp = el => {
+    const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
+    const pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+    const t0 = performance.now(), dur = 1600;
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + (to * e).toFixed(dec) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const statsIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.querySelectorAll('[data-to]').forEach(countUp); statsIO.unobserve(e.target); }
+  }), { threshold: .4 });
+  document.querySelectorAll('.stats').forEach(el => statsIO.observe(el));
+
+  /* ---------- Journey map ---------- */
+  (() => {
+    const stops = [
+      { x: 802, y: 580, city: 'Surathkal', co: 'NITK', yr: '2015 — 2019', role: 'B.Tech, Information Technology', dx: -22, dy: 2, anchor: 'end' },
+      { x: 757, y: 397, city: 'Mumbai', co: 'Perfios · Karza', yr: '2019 — 2020', role: 'Backend Engineer — fintech, bank-grade auth', dx: -24, dy: 6, anchor: 'end' },
+      { x: 856, y: 115, city: 'Gurgaon', co: 'Spinny', yr: '2020 — 2022', role: 'Senior Software Engineer — 2M+ requests a day', dx: -24, dy: -6, anchor: 'end' },
+      { x: 873, y: 580, city: 'Bangalore', co: 'Salesforce · Oracle Health', yr: '2022 — 2026', role: 'MTS & SMTS — security and healthcare platforms', dx: 22, dy: 46, anchor: 'end' },
+      { x: 223, y: 235, city: 'Abu Dhabi', co: 'AI71', yr: '2026 — Present', role: 'Senior Software Engineer — event-driven platforms', dx: 0, dy: -44, anchor: 'middle' },
+    ];
+    const NS = 'http://www.w3.org/2000/svg';
+    const pinsG = document.getElementById('pins'), list = document.getElementById('stops');
+    const route = document.getElementById('route'), plane = document.getElementById('plane');
+    const L = route.getTotalLength();
+
+    // where each stop sits along the path
+    const at = stops.map(s => {
+      let best = 0, bd = 1e9;
+      for (let l = 0; l <= L; l += 2) { const p = route.getPointAtLength(l), d = (p.x - s.x) ** 2 + (p.y - s.y) ** 2; if (d < bd) { bd = d; best = l; } }
+      return best;
+    });
+
+    const pins = stops.map((s, i) => {
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pin');
+      g.innerHTML = `<circle class="ring" cx="${s.x}" cy="${s.y}" r="9"/><circle class="core" cx="${s.x}" cy="${s.y}" r="9"/>
+        <text x="${s.x + s.dx}" y="${s.y + s.dy}" text-anchor="${s.anchor}">${s.city}</text>
+        <text class="sub" x="${s.x + s.dx}" y="${s.y + s.dy + 22}" text-anchor="${s.anchor}">${s.co}</text>`;
+      pinsG.appendChild(g);
+      const li = document.createElement('li'); li.className = 'stop' + (i === stops.length - 1 ? ' current' : '');
+      li.innerHTML = `<span class="bullet">${String(i + 1).padStart(2, '0')}</span><div class="yr">${s.yr}</div><h4>${s.co} <span style="color:var(--muted);font-weight:400">· ${s.city}</span></h4><p>${s.role}</p>`;
+      li.addEventListener('click', () => play(i));
+      list.appendChild(li);
+      return [g, li];
+    });
+
+    let raf;
+    const set = len => {
+      route.style.strokeDasharray = L; route.style.strokeDashoffset = L - len;
+      const p = route.getPointAtLength(len), q = route.getPointAtLength(Math.min(L, len + 1));
+      plane.setAttribute('transform', `translate(${p.x},${p.y})`);
+      at.forEach((a, i) => { const on = len >= a - 1; pins[i][0].classList.toggle('on', on); pins[i][1].classList.toggle('on', on); });
+    };
+    const play = (upto = stops.length - 1) => {
+      cancelAnimationFrame(raf);
+      const end = at[upto], dur = 1200 + 3800 * end / L, t0 = performance.now();
+      const step = t => {
+        const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        set(end * e);
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    set(0);
+    if (reduce) set(L);
+    else {
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: .35 });
+      io.observe(document.getElementById('map'));
+    }
+    document.getElementById('replay').addEventListener('click', () => play());
+  })();
+
+  /* ---------- Card tilt ---------- */
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+    c.addEventListener('mouseleave', () => c.style.transform = '');
+  });
 </script>
 </body>
 </html>
