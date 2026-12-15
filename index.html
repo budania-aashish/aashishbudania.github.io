@@ -280,6 +280,7 @@
   .ccard.phones .copy { position: static; }
   .prim { font-family: var(--mono); font-size: 10px; color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
   .ccard.phones a.cv:hover { color: var(--accent); }
+  .wa-go { color: var(--muted); font-size: 14px; }
   .ccard:nth-child(-n+2) { grid-column: span 3; }
   .ccard:hover { transform: translateY(-4px); border-color: rgba(15,143,128,.45); box-shadow: 0 12px 28px rgba(15,143,128,.12); }
   .cico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; margin-bottom: 10px;
@@ -827,9 +828,11 @@
           <div class="ph"><a class="cv" href="tel:+971505985285">🇦🇪 +971 50 598 5285 <span class="prim">Primary</span></a><button class="copy" data-copy="+971505985285" aria-label="Copy UAE phone number">Copy</button></div>
           <div class="ph"><a class="cv" href="tel:+919483728447">🇮🇳 +91 94837 28447</a><button class="copy" data-copy="+919483728447" aria-label="Copy India phone number">Copy</button></div>
         </div>
-        <a class="ccard" href="https://wa.me/971505985285" target="_blank" rel="noopener">
-          <span class="cico">💬</span><span class="ck">WhatsApp</span><span class="cv">Message me →</span>
-        </a>
+        <div class="ccard phones">
+          <span class="cico">💬</span><span class="ck">WhatsApp</span>
+          <div class="ph"><a class="cv" href="https://wa.me/971505985285" target="_blank" rel="noopener">🇦🇪 +971 50 598 5285</a><span class="wa-go">→</span></div>
+          <div class="ph"><a class="cv" href="https://wa.me/919483728447" target="_blank" rel="noopener">🇮🇳 +91 94837 28447</a><span class="wa-go">→</span></div>
+        </div>
         <a class="ccard" href="https://www.linkedin.com/in/aashish-budania/" target="_blank" rel="noopener">
           <span class="cico">in</span><span class="ck">LinkedIn</span><span class="cv">/in/aashish-budania →</span>
         </a>
