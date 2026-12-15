@@ -275,6 +275,11 @@
   .ccard { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 20px; border-radius: 14px; border: 1px solid var(--line);
     background: #fbfaf7; transition: transform .25s, border-color .25s, box-shadow .25s; }
   .ccard { grid-column: span 2; }
+  .ccard.phones .ph { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .ccard.phones .ph + .ph { border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 3px; }
+  .ccard.phones .copy { position: static; }
+  .prim { font-family: var(--mono); font-size: 10px; color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+  .ccard.phones a.cv:hover { color: var(--accent); }
   .ccard:nth-child(-n+2) { grid-column: span 3; }
   .ccard:hover { transform: translateY(-4px); border-color: rgba(15,143,128,.45); box-shadow: 0 12px 28px rgba(15,143,128,.12); }
   .cico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; margin-bottom: 10px;
@@ -816,11 +821,12 @@
           <span class="cico">✉</span><span class="ck">Email</span><span class="cv">ashishbudania98@gmail.com</span>
           <button class="copy" data-copy="ashishbudania98@gmail.com" aria-label="Copy email">Copy</button>
         </a>
-        <a class="ccard" href="tel:+919483728447">
-          <span class="cico">☎</span><span class="ck">Phone</span><span class="cv">+91 94837 28447</span>
-          <button class="copy" data-copy="+919483728447" aria-label="Copy phone number">Copy</button>
-        </a>
-        <a class="ccard" href="https://wa.me/919483728447" target="_blank" rel="noopener">
+        <div class="ccard phones">
+          <span class="cico">☎</span><span class="ck">Phone</span>
+          <div class="ph"><a class="cv" href="tel:+971505985285">🇦🇪 +971 50 598 5285 <span class="prim">Primary</span></a><button class="copy" data-copy="+971505985285" aria-label="Copy UAE phone number">Copy</button></div>
+          <div class="ph"><a class="cv" href="tel:+919483728447">🇮🇳 +91 94837 28447</a><button class="copy" data-copy="+919483728447" aria-label="Copy India phone number">Copy</button></div>
+        </div>
+        <a class="ccard" href="https://wa.me/971505985285" target="_blank" rel="noopener">
           <span class="cico">💬</span><span class="ck">WhatsApp</span><span class="cv">Message me →</span>
         </a>
         <a class="ccard" href="https://www.linkedin.com/in/aashish-budania/" target="_blank" rel="noopener">
