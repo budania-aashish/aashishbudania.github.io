@@ -403,7 +403,8 @@
   .co-logo img, .tl-node img { width: 70%; height: 70%; object-fit: contain; }
   .mono { background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important; color: #fff; font-family: var(--mono); font-size: 11px; border: none !important; }
   .co-n { font-weight: 500; font-size: 14.5px; flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .co-n small { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  .co-n small { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; white-space: nowrap; }
+  @media (max-width: 760px) { .co-n { flex-direction: column; align-items: flex-start; gap: 1px; } }
   .co-go { color: var(--muted); font-size: 13px; transition: color .2s; }
   .coi:hover .co-go { color: var(--accent); }
   .ind-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -695,7 +696,7 @@
       <div class="tl-cap top">Latest</div>
 
     <div class="job reveal" data-domain="ai71.ai">
-      <div class="when">2026 — Present<span class="loc">🇦🇪 Abu Dhabi, UAE</span></div>
+      <div class="when">Mar 2026 — Present<span class="loc">🇦🇪 Abu Dhabi, UAE</span></div>
       <div>
         <h3><span class="co">AI71</span></h3>
         <div class="role">Senior Software Engineer</div>
@@ -709,7 +710,7 @@
     </div>
 
     <div class="job reveal" data-domain="oracle.com">
-      <div class="when">2025 — 2026<span class="loc">🇮🇳 Bangalore, India · Remote</span></div>
+      <div class="when">Jul 2025 — Mar 2026<span class="loc">🇮🇳 Bangalore, India · Remote</span></div>
       <div>
         <h3><span class="co">Oracle Health</span></h3>
         <div class="role">Senior Member of Technical Staff (SMTS)</div>
@@ -942,11 +943,11 @@
   /* ---------- Companies, framework logos, timeline logos ---------- */
   const fav = d => `https://www.google.com/s2/favicons?domain=${d}&sz=64`;
   const COS = [
-    ['AI71', 'ai71.ai', 'https://ai71.ai/', '2026 — now'],
-    ['Oracle Health', 'oracle.com', 'https://www.oracle.com/in/health/', '2025 — 2026'],
-    ['Salesforce', 'salesforce.com', 'https://www.salesforce.com/in/', '2022 — 2025'],
-    ['Spinny', 'spinny.com', 'https://spinny.com/', '2020 — 2022'],
-    ['Perfios', 'perfios.ai', 'https://perfios.ai/?ref_page=home', '2019 — 2020'],
+    ['AI71', 'ai71.ai', 'https://ai71.ai/', 'Mar 2026 — Present'],
+    ['Oracle Health', 'oracle.com', 'https://www.oracle.com/in/health/', 'Jul 2025 — Mar 2026'],
+    ['Salesforce', 'salesforce.com', 'https://www.salesforce.com/in/', 'Dec 2022 — Jul 2025'],
+    ['Spinny', 'spinny.com', 'https://spinny.com/', 'Oct 2020 — Nov 2022'],
+    ['Perfios', 'perfios.ai', 'https://perfios.ai/?ref_page=home', 'Nov 2019 — Oct 2020'],
     ['NITK Surathkal', 'nitk.ac.in', 'https://www.nitk.ac.in/', ''],
   ];
   const coBy = Object.fromEntries(COS.map(c => [c[0], c]));
