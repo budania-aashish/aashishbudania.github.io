@@ -603,6 +603,30 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px rgba(109,74,216,.3); }
   .r1 .ob { width: 52px; height: 52px; margin: -26px; }
 
+
+  /* Toptal */
+  .tt-badge { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; padding: 8px 10px 8px 8px; border-radius: 14px;
+    background: #fff; border: 1px solid rgba(32,78,207,.3); box-shadow: 0 6px 18px rgba(32,78,207,.1); transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .tt-badge:hover { transform: translateY(-2px); border-color: #204ecf; box-shadow: 0 10px 26px rgba(32,78,207,.2); }
+  .tt-logo { width: 36px; height: 36px; border-radius: 9px; background: #204ecf; display: grid; place-items: center; overflow: hidden; flex: 0 0 auto; }
+  .tt-logo { position: relative; }
+  .tt-logo i { font-style: normal; color: #fff; font-weight: 700; font-size: 18px; }
+  .tt-logo img { position: absolute; inset: 15%; width: 70%; height: 70%; object-fit: contain; background: #fff; border-radius: 4px; }
+  .tt-logo.big { width: 44px; height: 44px; border-radius: 11px; }
+  .tt-txt { display: flex; flex-direction: column; line-height: 1.15; }
+  .tt-txt small { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .tt-txt b { font-size: 16px; color: #204ecf; letter-spacing: -0.01em; }
+  .tt-cta { font-family: var(--mono); font-size: 12.5px; color: #fff; background: #204ecf; padding: 8px 12px; border-radius: 9px; white-space: nowrap; }
+  .ccard.tt-card { grid-column: 1 / -1 !important; flex-direction: row; align-items: center; gap: 14px; border-color: rgba(32,78,207,.3);
+    background: linear-gradient(110deg, #eef3ff, #fff 60%); }
+  .ccard.tt-card:hover { border-color: #204ecf; box-shadow: 0 12px 28px rgba(32,78,207,.15); }
+  .tt-body { display: flex; flex-direction: column; flex: 1; }
+  .tt-card .cv { color: #204ecf; font-size: 17px; font-weight: 700; }
+  .tt-go { font-family: var(--mono); font-size: 13px; color: #fff; background: #204ecf; padding: 9px 14px; border-radius: 9px; white-space: nowrap; }
+  .tt-card .cv, .ccard.phones .cv { word-break: normal; }
+  .prim { white-space: nowrap; }
+  @media (max-width: 760px) { .tt-cta { display: none; } .tt-go { display: none; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal, .badge, h2 .w > span { opacity: 1 !important; transform: none !important; }
@@ -649,6 +673,7 @@
     <a href="https://www.linkedin.com/in/aashish-budania/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
     <a href="https://github.com/budania-aashish" target="_blank" rel="noopener" class="btn">GitHub</a>
   </div>
+  <a href="https://www.toptal.com/developers/resume/aashish-budania#5j5nJV" target="_blank" rel="noopener" class="tt-badge" title="Hire me on Toptal"><span class="tt-logo"><i>T</i><img src="https://www.google.com/s2/favicons?domain=toptal.com&sz=64" alt="" onerror="this.remove()"></span><span class="tt-txt"><small>Available for hire on</small><b>Toptal</b></span><span class="tt-cta">Hire me on Toptal →</span></a>
  </div>
  <div class="orbit" aria-hidden="true">
    <div class="ring r1" id="ring1"></div>
@@ -838,6 +863,11 @@
         </a>
         <a class="ccard" href="https://github.com/budania-aashish" target="_blank" rel="noopener">
           <span class="cico">⌥</span><span class="ck">GitHub</span><span class="cv">@budania-aashish →</span>
+        </a>
+        <a class="ccard tt-card" href="https://www.toptal.com/developers/resume/aashish-budania#5j5nJV" target="_blank" rel="noopener">
+          <span class="tt-logo big"><i>T</i><img src="https://www.google.com/s2/favicons?domain=toptal.com&sz=64" alt="" onerror="this.remove()"></span>
+          <span class="tt-body"><span class="ck">Freelance &amp; contract</span><span class="cv">Hire me on Toptal</span></span>
+          <span class="tt-go">View profile →</span>
         </a>
       </div>
       <div class="cta" style="justify-content:center"><a href="mailto:ashishbudania98@gmail.com?subject=Backend%20%26%20AI%20opportunity" class="btn primary big">Start a conversation →</a><a href="https://drive.google.com/file/d/1-dCjEUPawMzinKr5CNbW7-dMHxAmLwVo/view?usp=sharing" target="_blank" rel="noopener" class="btn big resume">⬇ View resume</a></div>
